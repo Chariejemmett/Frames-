@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; }
+    #gr-panel { position: absolute; inset: 0; background: #171717; border-radius: 56px 56px 0 0; }
+    .gr-label { position: absolute; left: 120px; top: 296px; margin: 0; font-size: 32px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #ff7a1a; }
+    #gr-title { position: absolute; left: 124px; top: 348px; margin: 0; font-size: 92px; font-weight: 500; line-height: 1.04; letter-spacing: -0.03em; color: #ffffff; }
+    #gr-title .ln { display: block; white-space: nowrap; }
+    #gr-title .w { display: inline-block; }
+    #gr-window { position: absolute; inset: 0; clip-path: inset(640px 72px 440px 72px round 28px); }
+    .gr-shot { position: absolute; inset: 0; }
+    .gr-wipe { position: absolute; inset: 0; }
+    .gr-img { position: absolute; left: 72px; top: 640px; width: 936px; height: 840px; object-fit: cover; transform-origin: 540px 1060px; }
+    .gr-chip { position: absolute; left: 120px; top: 668px; padding: 14px 22px; border-radius: 12px; background: #ffffff; color: #171717; font-size: 30px; font-weight: 600; letter-spacing: -0.005em; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="graphic" data-width="1080" data-height="1920">
+    <div id="gr-panel">
+      <p class="gr-label" id="gr-label">Graphic design</p>
+      <h2 id="gr-title">
+        <span class="ln"><span class="w gw">Look</span> <span class="w gw">like</span></span>
+        <span class="ln"><span class="w gw">you</span> <span class="w gw">mean</span> <span class="w gw">it.</span></span>
+      </h2>
+      <div id="gr-window">
+        <div id="gr-s1" class="gr-shot clip" data-start="0" data-duration="2.2">
+          <div class="gr-wipe" id="gr-w1"><img id="gr-i1" class="gr-img" src="assets/img/ksl-van.jpg" alt="KSL Commercial Cleaning liveried van" style="object-position: 50% 60%" />
+          <div class="gr-chip" id="gr-c1">KSL Commercial Cleaning</div></div>
+        </div>
+        <div id="gr-s2" class="gr-shot clip" data-start="1.8" data-duration="1.7">
+          <div class="gr-wipe" id="gr-w2"><img id="gr-i2" class="gr-img" src="assets/img/gosforth-leaflets.jpg" alt="Gosforth Roofing leaflets" />
+          <div class="gr-chip" id="gr-c2">Gosforth Roofing</div></div>
+        </div>
+        <div id="gr-s3" class="gr-shot clip" data-start="3.1" data-duration="1.6">
+          <div class="gr-wipe" id="gr-w3"><img id="gr-i3" class="gr-img" src="assets/img/prepbite.jpg" alt="PrepBite packaging" />
+          <div class="gr-chip" id="gr-c3">PrepBite</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // the ink panel rises over the hook
+      tl.fromTo("#gr-panel", { y: 1920 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, 0);
+      tl.fromTo("#gr-panel", { borderRadius: "56px 56px 0px 0px" }, { borderRadius: "0px 0px 0px 0px", duration: 0.25, ease: "power2.out" }, 0.4);
+      tl.fromTo("#gr-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.4);
+      gsap.utils.toArray(".gw").forEach((w, i) =>
+        tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.5 + i * 0.07));
+      // the window opens upward from its bottom edge
+      tl.fromTo("#gr-window", { clipPath: "inset(1480px 72px 440px 72px round 28px)" },
+        { clipPath: "inset(640px 72px 440px 72px round 28px)", duration: 0.6, ease: "expo.out" }, 0.55);
+      tl.fromTo("#gr-i1", { scale: 1.14 }, { scale: 1, duration: 1.2, ease: "expo.out" }, 0.55);
+      tl.fromTo("#gr-c1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 0.55);
+      // each next project wipes in from the right
+      [[2, 1.8], [3, 3.1]].forEach(([n, at]) => {
+        tl.fromTo("#gr-w" + n, { clipPath: "inset(0px 0px 0px 100%)" }, { clipPath: "inset(0px 0px 0px 0%)", duration: 0.36, ease: "power3.inOut" }, at);
+        tl.fromTo("#gr-i" + n, { scale: 1.12, x: 60 }, { scale: 1, x: 0, duration: 0.8, ease: "expo.out" }, at);
+        tl.fromTo("#gr-c" + n, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, at + 0.22);
+      });
+      // zoom through: the last window grows past the frame
+      tl.to("#gr-c3", { opacity: 0, duration: 0.15 }, 4.0);
+      tl.to("#gr-window", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.4, ease: "power3.in" }, 4.05);
+      tl.to("#gr-i3", { scale: 2.9, filter: "blur(14px)", duration: 0.4, ease: "power3.in" }, 4.05);
+      window.__timelines["graphic"] = tl;
+    })();
+  </script>
+</template>

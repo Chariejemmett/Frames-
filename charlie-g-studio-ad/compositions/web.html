@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; }
+    #wb-wrap { position: absolute; inset: 0; background: #f6f4f1; }
+    #wb-label { position: absolute; left: 120px; top: 296px; margin: 0; font-size: 32px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #e8650f; }
+    #wb-title { position: absolute; left: 124px; top: 348px; margin: 0; font-size: 84px; font-weight: 500; line-height: 1.04; letter-spacing: -0.03em; color: #171717; }
+    #wb-title .ln { display: block; white-space: nowrap; }
+    #wb-title .w { display: inline-block; }
+    #wb-title .acc { color: #e8650f; }
+    #wb-phone { position: absolute; left: 306px; top: 676px; width: 468px; height: 980px; border-radius: 64px; background: #171717; transform-origin: 50% 0%; }
+    #wb-screen { position: absolute; left: 14px; top: 14px; width: 440px; height: 952px; border-radius: 50px; overflow: hidden; background: #000; }
+    #wb-site { position: absolute; left: 0; top: 0; width: 440px; height: auto; }
+  </style>
+  <div id="root" data-composition-id="web" data-width="1080" data-height="1920">
+    <div id="wb-wrap">
+      <p id="wb-label">Website design</p>
+      <h2 id="wb-title">
+        <span class="ln"><span class="w ww1">Pretty</span> <span class="w ww1">is</span> <span class="w ww1">nice.</span></span>
+        <span class="ln acc"><span class="w ww2">Converting</span></span>
+        <span class="ln acc"><span class="w ww2">is</span> <span class="w ww2">better.</span></span>
+      </h2>
+      <div id="wb-phone" data-layout-allow-overflow data-layout-allow-caption-zone>
+        <div id="wb-screen">
+          <img id="wb-site" src="assets/img/site-home.jpg" alt="charliegstudio.com home page on a phone" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wb-wrap", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.inOut" }, 0);
+      tl.fromTo("#wb-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.15);
+      gsap.utils.toArray(".ww1").forEach((w, i) =>
+        tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.22 + i * 0.07));
+      gsap.utils.toArray(".ww2").forEach((w, i) =>
+        tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.75 + i * 0.07));
+      // the phone arrives large and settles
+      tl.fromTo("#wb-phone", { scale: 1.14, y: 70 }, { scale: 1, y: 0, duration: 0.8, ease: "expo.out" }, 0.1);
+      // the real home page scrolls from the hero into the intro
+      tl.fromTo("#wb-site", { y: 0 }, { y: -1060, duration: 1.6, ease: "power2.inOut" }, 1.3);
+      // whip out to the left
+      tl.to("#wb-wrap", { x: -1080, filter: "blur(16px)", duration: 0.3, ease: "power3.in" }, 3.25);
+      window.__timelines["web"] = tl;
+    })();
+  </script>
+</template>

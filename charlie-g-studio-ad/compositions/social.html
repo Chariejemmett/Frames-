@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; }
+    #so-wrap { position: absolute; inset: 0; background: #ffe9d6; }
+    #so-label { position: absolute; left: 120px; top: 296px; margin: 0; font-size: 32px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #171717; }
+    #so-title { position: absolute; z-index: 2; left: 124px; top: 348px; margin: 0; font-size: 84px; font-weight: 500; line-height: 1.06; letter-spacing: -0.03em; color: #171717; }
+    #so-title .ln { display: block; white-space: nowrap; }
+    #so-title .w { display: inline-block; }
+    #so-dot { display: inline-block; width: 22px; height: 22px; margin-left: 6px; border-radius: 50%; background: #ff7a1a; vertical-align: baseline; }
+    #so-window { position: absolute; inset: 0; clip-path: inset(640px 72px 440px 72px round 28px); }
+    #so-img { position: absolute; left: 72px; top: 640px; width: 936px; height: 840px; object-fit: cover; transform-origin: 540px 1060px; }
+    #so-chip { position: absolute; left: 120px; top: 668px; padding: 14px 22px; border-radius: 12px; background: #ffffff; color: #171717; font-size: 30px; font-weight: 600; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="social" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="so-wrap">
+      <p id="so-label">Social media management</p>
+      <h2 id="so-title" data-layout-allow-occlusion>
+        <span class="ln"><span class="w sw">Posted,</span> <span class="w sw">on</span> <span class="w sw">time</span></span>
+        <span class="ln"><span class="w sw">and</span> <span class="w sw">on</span> <span class="w sw">brand</span><span id="so-dot"></span></span>
+      </h2>
+      <div id="so-window">
+        <img id="so-img" src="assets/img/mcdermott.jpg" alt="McDermott Fitness Academy social media designs" />
+        <div id="so-chip">McDermott Fitness Academy</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // whip in from the right
+      tl.fromTo("#so-wrap", { x: 1080, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#so-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.3);
+      gsap.utils.toArray(".sw").forEach((w, i) =>
+        tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.38 + i * 0.07 + (i > 2 ? 0.2 : 0)));
+      tl.fromTo("#so-dot", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2.4)" }, 1.0);
+      tl.fromTo("#so-img", { scale: 1 }, { scale: 1.08, duration: 3.05, ease: "none" }, 0);
+      tl.fromTo("#so-chip", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 0.6);
+      // the full stop grows over the frame and turns to logo ink
+      tl.to("#so-dot", { scale: 190, duration: 0.6, ease: "power3.in" }, 2.3);
+      tl.to("#so-dot", { backgroundColor: "#1c1c1c", duration: 0.22, ease: "power1.in" }, 2.68);
+      window.__timelines["social"] = tl;
+    })();
+  </script>
+</template>
