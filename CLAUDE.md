@@ -7,3 +7,10 @@ This repository holds the HyperFrames skill set for making motion videos as HTML
 - Run the CLI as `npx hyperframes <command>` from the video project's own directory (Node.js 22+, FFmpeg).
 - Each video project lives in its own folder at the repository root, scaffolded with
   `npx hyperframes init <name> --skip-skills`. Never hand-build the project layout.
+
+## SEO
+
+- The OpenSEO skills in `.claude/skills/` (`seo-coach`, `seo-project-setup`, `seo-audit`, `keyword-research`,
+  `keyword-clustering`, `competitor-analysis`, `competitive-landscape`, `link-prospecting`, `local-seo`,
+  `ai-visibility-audit`, `ai-prompt-research`, `seo-report`) cover SEO work. Start with `seo-coach` when unsure.
+- They get their data from the OpenSEO MCP server in `.mcp.json` (sign in with an OpenSEO account when prompted).
