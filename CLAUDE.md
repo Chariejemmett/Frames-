@@ -13,4 +13,4 @@ This repository holds the HyperFrames skill set for making motion videos as HTML
 - The OpenSEO skills in `.claude/skills/` (`seo-coach`, `seo-project-setup`, `seo-audit`, `keyword-research`,
   `keyword-clustering`, `competitor-analysis`, `competitive-landscape`, `link-prospecting`, `local-seo`,
   `ai-visibility-audit`, `ai-prompt-research`, `seo-report`) cover SEO work. Start with `seo-coach` when unsure.
-- They get their data from the OpenSEO MCP server in `.mcp.json` (sign in with an OpenSEO account when prompted).
+- They get their data from the OpenSEO connector (account-level, connected on claude.ai), whose tools are `mcp__OpenSEO__*`.
